@@ -1,4 +1,3 @@
-
 # 🧩 Actividad 6.13 – `git worktree`: varias ramas, varios directorios
 
 > Cuando trabajas en varias ramas a la vez, cambiar de rama y hacer `stash` continuamente puede ser incómodo.
@@ -297,5 +296,34 @@ En el repositorio principal (`actividad-6-13-git-worktree`) debe constar:
 - 3 pts – Calidad de la reflexión en `reflexion-6-13.md` (comprensión de cuándo worktree mejora el flujo de trabajo).
 
 **Puntuación máxima: 10 puntos.**
+
+---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de la actividad anterior, adaptada a `git worktree` (alta de worktrees, trabajo paralelo, creación con `-b` y limpieza con `remove`/`prune`):
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `5`)
+- `required_files` (por defecto: `README.md,cp1-historial-worktree.txt,cp2-worktree-list.txt,cp3-trabajo-paralelo.txt,cp4-feature-b-worktree.txt,cp5-remove-prune.txt,reflexion-6-13.md`)
 
 ---
